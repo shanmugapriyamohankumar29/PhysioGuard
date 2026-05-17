@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysioGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="logo">PhysioGuard</div>
+    <p class="subtitle">AI-Powered Rehabilitation Assistant</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <label for="exercise-select">Choose your exercise:</label>
+      <select id="exercise-select">
+        <option value="squat">Squat</option>
+        <option value="bicep_curl">Bicep Curl</option>
+        <option value="shoulder_press">Shoulder Press</option>
+      </select>
+      <button id="start-btn" onclick="startSession()">Start Session</button>
+      <button id="stop-btn" onclick="stopSession()" disabled>Stop</button>
+    </section>
+
+    <section class="card webcam-card">
+      <h2>Live Feed</h2>
+      <video id="webcam" autoplay playsinline muted style="width:100%; max-width:560px; border-radius:10px; background:#1a1a1a;"></video>
+      <canvas id="canvas" style="display:none;"></canvas>
+      <p id="status-message" class="status-idle">Press "Start Session" to begin</p>
+    </section>
+
+    <section class="dashboard">
+      <div class="metric-card">
+        <span class="metric-label">Exercise</span>
+        <span class="metric-value" id="exercise-name">—</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Accuracy</span>
+        <span class="metric-value accuracy" id="accuracy">—</span>
+        <div class="accuracy-bar-bg">
+          <div class="accuracy-bar" id="accuracy-bar"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Joint Angle</span>
+        <span class="metric-value" id="angle">—</span>
+        <span class="metric-sublabel" id="joint-name"></span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Status</span>
+        <span class="metric-value status-badge" id="status-badge">—</span>
+        <span class="metric-sublabel" id="feedback-message"></span>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>Session History</h2>
+        <button onclick="loadHistory()">Refresh</button>
+      </div>
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Exercise</th>
+            <th>Accuracy</th>
+            <th>Angle</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+          <tr><td colspan="5" class="empty-row">No history yet. Start a session!</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
